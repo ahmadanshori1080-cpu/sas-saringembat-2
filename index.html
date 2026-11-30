@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUMATIF AKHIR SEMESTER (SAS) I - UPT SD NEGERI SARINGEMBAT 2</title>
+  <!-- Pustaka untuk membaca file Word (.docx) secara lokal di browser -->
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #b51717;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --done: #16a34a;
+      --doubt: #f59e0b;
+      --current: #2563eb;
+      --unanswered: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Judul Utama menggunakan Arial Nova Cond (dengan fallback Arial Narrow / Arial) */
+    .judul-sas {
+      font-family: "Arial Nova Cond", "Arial Narrow", Arial, sans-serif;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1.25;
+      color: #7a1414;
+      margin: 8px 0 18px 0;
+    }
+
+    .judul-sas .baris-1 {
+      font-size: 28px;
+      display: block;
+    }
+    .judul-sas .baris-2 {
+      font-size: 24px;
+      display: block;
+    }
+    .judul-sas .baris-3 {
+      font-size: 22px;
+      display: block;
+    }
+
+    /* Tombol Import Soal di pojok kanan paling atas */
+    .top-bar {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 50;
+    }
+
+    .btn-import {
+      background: #1e3a8a;
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      transition: background 0.2s;
+    }
+
+    .btn-import:hover {
+      background: #1d4ed8;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 64px 16px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e5e7eb;
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 12px;
+      margin-bottom: 10px;
+    }
+
+    .logo-frame {
+      width: 126px;
+      height: 126px;
+      border-radius: 16px;
+      background: #fff;
+      padding: 6px;
+      box-shadow: 0 4px 14px rgba(122, 20, 20, 0.14);
+      border: 1.5px solid #f0d4d4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 8px;
+      min-height: 20px;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #1f2937;
+      border: none;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-warning {
+      background: var(--doubt);
+      color: #111827;
+      border: none;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-finish {
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Footer pojok kanan bawah */
+    .credit-footer {
+      position: fixed;
+      right: 14px;
+      bottom: 8px;
+      font-size: 12px;
+      color: #4b5563;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 4px 10px;
+      border-radius: 6px;
+      z-index: 40;
+    }
+
+    /* Modal / Pop-up Petunjuk */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 580px;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-identitas {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .modal-petunjuk {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .modal-footer-right {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    /* Halaman Ujian */
+    .exam-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .student-info-bar {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .timer-badge {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    .nav-grid-wrap {
+      max-width: 440px;
+    }
+
+    .nav-grid-title {
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-align: right;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+    }
+
+    .nav-btn {
+      height: 28px;
+      border: none;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      background: var(--unanswered);
+      color: #111827;
+      transition: transform 0.1s;
+    }
+
+    .nav-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-btn.done {
+      background: var(--done);
+      color: #fff;
+    }
+
+    .nav-btn.doubt {
+      background: var(--doubt);
+      color: #111827;
+    }
+
+    .nav-btn.current {
+      background: var(--current);
+      color: #fff;
+      outline: 2px solid #1d4ed8;
+      outline-offset: 1px;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      justify-content: flex-end;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Visual Soal sesuai permintaan (Arial 11, sumber Arial 8 miring, link biru) */
+    .soal-area {
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.55;
+      color: #111827;
+    }
+
+    .stimulus-box {
+      background: #f9fafb;
+      border-left: 4px solid #2d6a4f;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+    }
+
+    .sumber-text {
+      font-family: Arial, sans-serif;
+      font-size: 8pt;
+      font-style: italic;
+      color: #4b5563;
+      margin-top: 6px;
+    }
+
+    .sumber-text a,
+    .web-link {
+      color: #0000ee;
+      text-decoration: underline;
+    }
+
+    .petunjuk-soal {
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      font-style: italic;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+
+    .pokok-soal {
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    /* Opsi Pilihan Ganda: lingkaran di depan berisi huruf A/B/C/D */
+    .pg-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .pg-option:hover {
+      background: #f3f4f6;
+    }
+
+    .pg-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #4b5563;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 11pt;
+      flex-shrink: 0;
+      background: #fff;
+      color: #111827;
+    }
+
+    .pg-option.selected {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+
+    .pg-option.selected .pg-circle {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+
+    /* Opsi MCMA: kotak di depan, muncul centang jika diklik */
+    .mcma-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+    }
+
+    .mcma-option:hover {
+      background: #f3f4f6;
+    }
+
+    .mcma-box {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #4b5563;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 12pt;
+      flex-shrink: 0;
+      background: #fff;
+      color: #16a34a;
+    }
+
+    .mcma-option.selected {
+      background: #f0fdf4;
+      border-color: #16a34a;
+    }
+
+    /* Soal Kategori: tabel 3 kolom Pernyataan, Benar, Salah */
+    .kategori-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+    }
+
+    .kategori-table th,
+    .kategori-table td {
+      border: 1px solid #9ca3af;
+      padding: 10px;
+    }
+
+    .kategori-table th {
+      background: #e5e7eb;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .kategori-table th:first-child {
+      text-align: left;
+    }
+
+    .kat-cell-choice {
+      width: 110px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .kat-cell-choice:hover {
+      background: #f3f4f6;
+    }
+
+    .kat-mark {
+      display: inline-block;
+      min-width: 24px;
+      font-weight: bold;
+      color: #15803d;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .action-left,
+    .action-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Halaman Hasil Akhir */
+    .result-box {
+      text-align: center;
+      padding: 12px 0 20px 0;
+    }
+
+    .score-display {
+      font-size: 40px;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 12px 0;
+    }
+
+    .rekap-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+
+    .rekap-table th,
+    .rekap-table td {
+      border: 1px solid #d1d5db;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .rekap-table th {
+      background: #f3f4f6;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Menu Import Soal di pojok kanan paling atas -->
+  <div class="top-bar">
+    <button type="button" class="btn-import" id="btnOpenImport">Import Soal (.docx)</button>
+    <input type="file" id="fileWordInput" accept=".docx" class="hidden" />
+  </div>
+
+  <div class="container">
+    <!-- ==================== HALAMAN AWAL (IDENTITAS & TOKEN) ==================== -->
+    <section id="pageLogin" class="card">
+      <div class="logo-wrap">
+        <div class="logo-frame">
+          <!-- Ganti src di bawah dengan Base64 logo_saringembat_130x130.png atau path file logo -->
+          <img
+            id="schoolLogo"
+            src="logo_saringembat_130x130.png"
+            alt="Logo UPT SD Negeri Saringembat 2"
+            onerror="this.style.display='none'"
+          />
+        </div>
+      </div>
+
+      <h1 class="judul-sas">
+        <span class="baris-1">SUMATIF AKHIR SEMESTER (SAS) I</span>
+        <span class="baris-2">UPT SD NEGERI SARINGEMBAT 2</span>
+        <span class="baris-3">TAHUN 2026</span>
+      </h1>
+
+      <form id="identityForm" class="form-grid" novalidate>
+        <div class="form-group">
+          <label for="inputNama">Nama</label>
+          <input type="text" id="inputNama" placeholder="Masukkan nama lengkap peserta" required />
+        </div>
+
+        <div class="form-group">
+          <label for="inputNisn">NISN</label>
+          <input type="text" id="inputNisn" placeholder="Masukkan NISN" required />
+        </div>
+
+        <div class="form-group">
+          <label for="selectMapel">Mata Pelajaran</label>
+          <select id="selectMapel" required>
+            <option value="">-- Pilih Mata Pelajaran --</option>
+            <option value="BAHASA INDONESIA">BAHASA INDONESIA</option>
+            <option value="IPAS">IPAS</option>
+            <option value="PENDIDIKAN PANCASILA">PENDIDIKAN PANCASILA</option>
+            <option value="MATEMATIKA">MATEMATIKA</option>
+            <option value="BAHASA INGGRIS">BAHASA INGGRIS</option>
+            <option value="SENI RUPA">SENI RUPA</option>
+            <option value="BAHASA JAWA">BAHASA JAWA</option>
+            <option value="PJOK">PJOK</option>
+            <option value="PAI">PAI</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputToken">Token</label>
+          <input type="text" id="inputToken" placeholder="Masukkan token mata pelajaran" required />
+        </div>
+
+        <div id="loginError" class="error-msg"></div>
+
+        <div style="text-align: center; margin-top: 6px;">
+          <button type="submit" class="btn-primary">Lanjutkan</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== HALAMAN SOAL ==================== -->
+    <section id="pageExam" class="card hidden">
+      <div class="exam-header">
+        <div class="student-info-bar">
+          <div><strong>Nama:</strong> <span id="dispNama"></span></div>
+          <div><strong>NISN:</strong> <span id="dispNisn"></span></div>
+          <div><strong>Mata Pelajaran:</strong> <span id="dispMapel"></span></div>
+          <div class="timer-badge" id="timerDisplay">Sisa Waktu: 120:00</div>
+        </div>
+
+        <div class="nav-grid-wrap">
+          <div class="nav-grid-title">Nomor Soal (1 - 50)</div>
+          <div id="questionNavGrid" class="nav-grid"></div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-dot" style="background: var(--current);"></span>Dibuka</span>
+            <span class="legend-item"><span class="legend-dot" style="background: var(--done);"></span>Sudah Dikerjakan</span>
+            <span class="legend-item"><span class="legend-dot" style="background: var(--doubt);"></span>Ragu-ragu</span>
+            <span class="legend-item"><span class="legend-dot" style="background: var(--unanswered);"></span>Belum Dikerjakan</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="questionContainer" class="soal-area"></div>
+
+      <div class="action-bar">
+        <div class="action-left">
+          <button type="button" class="btn-secondary" id="btnLewati">Lewati</button>
+          <button type="button" class="btn-warning" id="btnRagu">Ragu-ragu</button>
+        </div>
+        <div class="action-right">
+          <button type="button" class="btn-secondary" id="btnPrev">Sebelumnya</button>
+          <button type="button" class="btn-primary" id="btnNext">Berikutnya</button>
+          <button type="button" class="btn-finish hidden" id="btnSelesai">Selesai</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN HASIL AKHIR ==================== -->
+    <section id="pageResult" class="card hidden">
+      <div class="result-box">
+        <h2 style="margin: 0 0 8px 0; color: var(--primary);">Selamat!</h2>
+        <p style="margin: 0; font-size: 16px;">
+          Anda telah menyelesaikan Sumatif Akhir Semester (SAS) I. Nilai yang anda dapatkan adalah
+        </p>
+        <div id="finalScoreText" class="score-display">0.00</div>
+        <p id="finalSummaryText" style="font-size: 13px; color: var(--muted);"></p>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 16px 0;" />
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+        <h3 style="margin: 0; font-size: 16px;">Daftar Nilai Siswa Terkumpul</h3>
+        <button type="button" class="btn-primary" id="btnDownloadCsv">Unduh Daftar Nilai (.csv)</button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="rekap-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>NISN</th>
+              <th>Mata Pelajaran</th>
+              <th>Benar (dari 50)</th>
+              <th>Nilai</th>
+              <th>Waktu Kirim</th>
+            </tr>
+          </thead>
+          <tbody id="rekapTableBody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 20px; text-align: center;">
+        <button type="button" class="btn-secondary" id="btnKembaliAwal">Kembali ke Halaman Awal</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== POP-UP PETUNJUK PENGERJAAN ==================== -->
+  <div id="modalPetunjuk" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin: 0 0 12px 0; color: var(--primary);">Identitas &amp; Petunjuk Pengerjaan Soal</h3>
+
+      <div class="modal-identitas" id="modalIdentitasContent"></div>
+
+      <div class="modal-petunjuk">
+        <p style="margin: 0 0 8px 0;"><strong>Petunjuk Pengerjaan:</strong></p>
+        <p style="margin: 0 0 6px 0;">a. Soal terdiri dari 50 butir soal dengan waktu mengerjakan maksimal 120 menit.</p>
+        <p style="margin: 0 0 10px 0;">b. Periksa Kembali jawaban Anda. Pastikan Anda menjawab dengan benar.</p>
+        <p style="margin: 0; font-weight: bold; color: #1b4332;">Selamat mengerjakan!</p>
+      </div>
+
+      <div class="modal-footer-right">
+        <button type="button" class="btn-primary" id="btnMulaiKerjakan">Saya Mengerti, Saya Siap Mengerjakan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pojok kanan bawah -->
+  <footer class="credit-footer">Dibuat oleh: Ahmad Anshori</footer>
+
+  <script>
+    // ==================== KONFIGURASI TOKEN PER MATA PELAJARAN ====================
+    const TOKEN_MAPEL = {
+      "BAHASA INDONESIA": "NANING",
+      "IPAS": "GENDUK",
+      "PENDIDIKAN PANCASILA": "ANSHORI",
+      "MATEMATIKA": "AINUL",
+      "BAHASA INGGRIS": "EKHSAN",
+      "SENI RUPA": "EDI",
+      "BAHASA JAWA": "EKA",
+      "PJOK": "HERI",
+      "PAI": "ANIROH"
+    };
+
+    const TOTAL_SOAL = 50;
+    const DURASI_DETIK = 120 * 60; // 120 menit
+
+    // ==================== GENERATOR 50 SOAL CONTOH ====================
+    function generateDefaultQuestions() {
+      const list = [];
+      for (let i = 1; i <= TOTAL_SOAL; i++) {
+        if (i % 5 === 0) {
+          // Tipe KATEGORI (3 pernyataan, kolom Pernyataan | Benar | Salah)
+          list.push({
+            id: i,
+            type: "KATEGORI",
+            stimulus: `Bacaan singkat untuk soal nomor ${i}: Kebiasaan hidup bersih di sekolah membantu menjaga kesehatan warga sekolah.`,
+            sumber: `Sumber: Buku Panduan Sekolah Sehat — https://kemdikdasmen.go.id/saringembat-${i}`,
+            petunjuk: "Tentukan apakah setiap pernyataan berikut Benar atau Salah dengan mengklik pada kolom Benar atau Salah.",
+            pertanyaan: `Perhatikan pernyataan berikut terkait soal nomor ${i}:`,
+            pernyataan: [
+              `Pernyataan 1 soal nomor ${i}: Mencuci tangan dengan sabun sebelum makan adalah kebiasaan baik.`,
+              `Pernyataan 2 soal nomor ${i}: Membuang sampah sembarangan membuat lingkungan bersih.`,
+              `Pernyataan 3 soal nomor ${i}: Menjaga kebersihan kelas merupakan tanggung jawab bersama.`
+            ],
+            kunciKategori: ["B", "S", "B"]
+          });
+        } else if (i % 3 === 0) {
+          // Tipe MCMA (3 opsi kotak)
+          list.push({
+            id: i,
+            type: "MCMA",
+            stimulus: `Kutipan informasi nomor ${i}: Kegiatan literasi pagi dilakukan sebelum pembelajaran dimulai.`,
+            sumber: `Sumber: Portal Literasi SD — https://literasi.kemdikbud.go.id/artikel-${i}`,
+            petunjuk: "Pilih satu atau lebih jawaban yang benar pada kotak pilihan di bawah ini.",
+            pertanyaan: `Manakah pernyataan yang sesuai dengan kegiatan literasi pada soal nomor ${i}?`,
+            opsi: [
+              `Membaca buku bacaan yang sesuai jenjang usia (Opsi A)`,
+              `Berteriak di dalam kelas saat teman membaca (Opsi B)`,
+              `Mencatat pokok pikiran dari bacaan yang dibaca (Opsi C)`
+            ],
+            kunciMcma: [0, 2]
+          });
+        } else {
+          // Tipe PG (4 opsi lingkaran A/B/C/D)
+          const kunciIdx = (i - 1) % 4;
+          list.push({
+            id: i,
+            type: "PG",
+            stimulus: i % 2 === 1 ? `Teks stimulus soal nomor ${i}: Siswa kelas VI UPT SD Negeri Saringembat 2 berlatih mengerjakan soal dengan teliti.` : "",
+            sumber: i % 2 === 1 ? `Sumber: Modul SAS UPT SD Negeri Saringembat 2 (https://saringembat2.sch.id/sas-${i})` : "",
+            petunjuk: "Pilihlah satu jawaban yang paling tepat dengan mengklik huruf A, B, C, atau D.",
+            pertanyaan: `Pertanyaan butir soal nomor ${i}: Manakah pilihan jawaban yang tepat untuk melengkapi soal nomor ${i}?`,
+            opsi: [
+              `Pilihan jawaban A untuk soal nomor ${i}`,
+              `Pilihan jawaban B untuk soal nomor ${i}`,
+              `Pilihan jawaban C untuk soal nomor ${i}`,
+              `Pilihan jawaban D untuk soal nomor ${i}`
+            ],
+            kunciPg: kunciIdx
+          });
+        }
+      }
+      return list;
+    }
+
+    // ==================== STATE APLIKASI ====================
+    let questions = generateDefaultQuestions();
+    let currentIndex = 0;
+    let studentData = { nama: "", nisn: "", mapel: "", token: "" };
+    let answers = {}; // { [soalId]: { pg: number|null, mcma: number[], kategori: ("B"|"S"|null)[] } }
+    let raguSet = new Set();
+    let visitedSet = new Set([0]);
+    let remainingSeconds = DURASI_DETIK;
+    let timerInterval = null;
+    let rekapNilai = loadRekapNilai();
+
+    function loadRekapNilai() {
+      try {
+        const raw = localStorage.getItem("sas_saringembat2_rekap_2026");
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRekapNilai(data) {
+      localStorage.setItem("sas_saringembat2_rekap_2026", JSON.stringify(data));
+    }
+
+    function initAnswersState() {
+      answers = {};
+      raguSet = new Set();
+      visitedSet = new Set([0]);
+      questions.forEach((q) => {
+        answers[q.id] = {
+          pg: null,
+          mcma: [],
+          kategori: [null, null, null]
+        };
+      });
+    }
+
+    // ==================== FORMAT LINK BIRU OTOMATIS ====================
+    function linkifyText(text) {
+      if (!text) return "";
+      const escaped = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return escaped.replace(
+        /(https?:\/\/[^\s)]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer" class="web-link">$1</a>'
+      );
+    }
+
+    // ==================== IMPORT SOAL WORD (.docx) ====================
+    const btnOpenImport = document.getElementById("btnOpenImport");
+    const fileWordInput = document.getElementById("fileWordInput");
+
+    btnOpenImport.addEventListener("click", () => fileWordInput.click());
+
+    fileWordInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (typeof window.mammoth === "undefined") {
+        alert("Pustaka pembaca file Word sedang tidak tersedia. Pastikan koneksi internet aktif saat memuat halaman.");
+        return;
+      }
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const result = await window.mammoth.extractRawText({ arrayBuffer });
+        const rawText = result.value || "";
+        const parsed = parseWordQuestions(rawText);
+        if (parsed.length > 0) {
+          questions = parsed;
+          initAnswersState();
+          renderQuestion();
+          renderNavGrid();
+          alert(`Berhasil mengimpor ${parsed.length} butir soal dari file Word.`);
+        } else {
+          alert("File Word berhasil dibaca, namun format soal belum dikenali. Soal contoh tetap digunakan.");
+        }
+      } catch (err) {
+        alert("Gagal membaca file Word: " + err.message);
+      } finally {
+        fileWordInput.value = "";
+      }
+    });
+
+    function parseWordQuestions(text) {
+      const lines = text
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0);
+
+      const blocks = [];
+      let current = null;
+
+      for (const line of lines) {
+        const nomorMatch = line.match(/^(?:SOAL\s*)?(\d{1,2})\s*[\.\)]\s*(.+)$/i);
+        if (nomorMatch && !line.toUpperCase().startsWith("TIPE:")) {
+          if (current) blocks.push(current);
+          current = {
+            id: Number(nomorMatch[1]),
+            type: "PG",
+            stimulus: "",
+            sumber: "",
+            petunjuk: "",
+            pertanyaan: nomorMatch[2],
+            opsi: [],
+            pernyataan: [],
+            kunciPg: 0,
+            kunciMcma: [0],
+            kunciKategori: ["B", "S", "B"]
+          };
+          continue;
+        }
+
+        if (!current) continue;
+
+        if (/^TIPE\s*:/i.test(line)) {
+          const t = line.split(":")[1]?.trim().toUpperCase();
+          if (t === "MCMA" || t === "KATEGORI" || t === "PG") {
+            current.type = t;
+          }
+        } else if (/^STIMULUS\s*:/i.test(line)) {
+          current.stimulus = line.replace(/^STIMULUS\s*:/i, "").trim();
+        } else if (/^SUMBER\s*:/i.test(line)) {
+          current.sumber = line.replace(/^SUMBER\s*:/i, "").trim();
+        } else if (/^PETUNJUK\s*:/i.test(line)) {
+          current.petunjuk = line.replace(/^PETUNJUK\s*:/i, "").trim();
+        } else if (/^PERTANYAAN\s*:/i.test(line)) {
+          current.pertanyaan = line.replace(/^PERTANYAAN\s*:/i, "").trim();
+        } else if (/^PERNYATAAN\s*:/i.test(line)) {
+          current.pernyataan = line
+            .replace(/^PERNYATAAN\s*:/i, "")
+            .split("|")
+            .map((s) => s.trim())
+            .filter(Boolean);
+        } else if (/^[A-D]\s*[\.\)]/i.test(line)) {
+          current.opsi.push(line.replace(/^[A-D]\s*[\.\)]\s*/i, "").trim());
+        } else if (/^KUNCI\s*:/i.test(line)) {
+          const val = line.replace(/^KUNCI\s*:/i, "").trim().toUpperCase();
+          if (current.type === "PG") {
+            const idx = ["A", "B", "C", "D"].indexOf(val[0]);
+            current.kunciPg = idx >= 0 ? idx : 0;
+          } else if (current.type === "MCMA") {
+            const idxs = val
+              .split(/[,;\s]+/)
+              .map((ch) => ["A", "B", "C"].indexOf(ch.trim()))
+              .filter((i) => i >= 0);
+            current.kunciMcma = idxs.length ? idxs : [0];
+          } else if (current.type === "KATEGORI") {
+            const parts = val.split(/[,;|\s]+/).filter(Boolean).slice(0, 3);
+            while (parts.length < 3) parts.push("B");
+            current.kunciKategori = parts.map((p) => (p.startsWith("S") ? "S" : "B"));
+          }
+        }
+      }
+      if (current) blocks.push(current);
+
+      if (blocks.length === 0) return [];
+
+      // Pastikan tepat 50 soal (melengkapi dengan template jika kurang, atau memotong jika lebih)
+      const normalized = [];
+      const fallback = generateDefaultQuestions();
+      for (let i = 0; i < TOTAL_SOAL; i++) {
+        const b = blocks[i];
+        if (!b) {
+          normalized.push({ ...fallback[i], id: i + 1 });
+          continue;
+        }
+        if (b.type === "KATEGORI" && b.pernyataan.length < 3) {
+          while (b.pernyataan.length < 3) {
+            b.pernyataan.push(`Pernyataan ${b.pernyataan.length + 1} soal nomor ${i + 1}`);
+          }
+        }
+        if ((b.type === "PG" || b.type === "MCMA") && b.opsi.length === 0) {
+          const maxOpt = b.type === "PG" ? 4 : 3;
+          for (let k = 0; k < maxOpt; k++) {
+            b.opsi.push(`Opsi ${String.fromCharCode(65 + k)} soal nomor ${i + 1}`);
+          }
+        }
+        normalized.push({
+          ...b,
+          id: i + 1,
+          petunjuk:
+            b.petunjuk ||
+            (b.type === "PG"
+              ? "Pilihlah satu jawaban yang paling tepat."
+              : b.type === "MCMA"
+              ? "Pilihlah satu atau lebih jawaban yang benar."
+              : "Tentukan Benar atau Salah pada setiap pernyataan.")
+        });
+      }
+      return normalized;
+    }
+
+    // ==================== VALIDASI IDENTITAS & TOKEN ====================
+    const identityForm = document.getElementById("identityForm");
+    const loginError = document.getElementById("loginError");
+    const modalPetunjuk = document.getElementById("modalPetunjuk");
+
+    identityForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("inputNama").value.trim();
+      const nisn = document.getElementById("inputNisn").value.trim();
+      const mapel = document.getElementById("selectMapel").value.trim();
+      const tokenInput = document.getElementById("inputToken").value.trim();
+
+      if (!nama || !nisn || !mapel || !tokenInput) {
+        loginError.textContent = "Mohon lengkapi Nama, NISN, Mata Pelajaran, dan Token terlebih dahulu.";
+        return;
+      }
+
+      const expectedToken = TOKEN_MAPEL[mapel];
+      if (!expectedToken || tokenInput !== expectedToken) {
+        loginError.textContent = "Maaf, token yang Anda masukkan salah. Silakan ulangi Kembali.";
+        return;
+      }
+
+      loginError.textContent = "";
+      studentData = { nama, nisn, mapel, token: tokenInput };
+
+      document.getElementById("modalIdentitasContent").innerHTML = `
+        <div><strong>Nama:</strong> ${escapeHtml(nama)}</div>
+        <div><strong>NISN:</strong> ${escapeHtml(nisn)}</div>
+        <div><strong>Mata Pelajaran:</strong> ${escapeHtml(mapel)}</div>
+      `;
+
+      modalPetunjuk.classList.add("active");
+    });
+
+    document.getElementById("btnMulaiKerjakan").addEventListener("click", () => {
+      modalPetunjuk.classList.remove("active");
+      document.getElementById("pageLogin").classList.add("hidden");
+      document.getElementById("pageExam").classList.remove("hidden");
+
+      document.getElementById("dispNama").textContent = studentData.nama;
+      document.getElementById("dispNisn").textContent = studentData.nisn;
+      document.getElementById("dispMapel").textContent = studentData.mapel;
+
+      currentIndex = 0;
+      remainingSeconds = DURASI_DETIK;
+      initAnswersState();
+      renderNavGrid();
+      renderQuestion();
+      startTimer();
+    });
+
+    // ==================== TIMER 120 MENIT ====================
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerText();
+      timerInterval = setInterval(() => {
+        remainingSeconds -= 1;
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          updateTimerText();
+          clearInterval(timerInterval);
+          submitExam();
+          return;
+        }
+        updateTimerText();
+      }, 1000);
+    }
+
+    function updateTimerText() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      document.getElementById("timerDisplay").textContent =
+        `Sisa Waktu: ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    // ==================== STATUS TERJAWAB & NAVIGASI NOMOR 1 - 50 ====================
+    function isQuestionAnswered(q) {
+      const ans = answers[q.id];
+      if (!ans) return false;
+      if (q.type === "PG") {
+        return ans.pg !== null && ans.pg !== undefined;
+      }
+      if (q.type === "MCMA") {
+        return Array.isArray(ans.mcma) && ans.mcma.length > 0;
+      }
+      if (q.type === "KATEGORI") {
+        return Array.isArray(ans.kategori) && ans.kategori.every((v) => v === "B" || v === "S");
+      }
+      return false;
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("questionNavGrid");
+      grid.innerHTML = "";
+
+      questions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn";
+        btn.textContent = String(idx + 1);
+
+        if (idx === currentIndex) {
+          btn.classList.add("current");
+        } else if (raguSet.has(q.id)) {
+          btn.classList.add("doubt");
+        } else if (isQuestionAnswered(q)) {
+          btn.classList.add("done");
+        }
+
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          visitedSet.add(idx);
+          renderQuestion();
+          renderNavGrid();
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    // ==================== RENDER SOAL ====================
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const ans = answers[q.id];
+      const container = document.getElementById("questionContainer");
+
+      let html = "";
+
+      if (q.stimulus && q.stimulus.trim()) {
+        html += `<div class="stimulus-box">`;
+        html += `<div>${linkifyText(q.stimulus)}</div>`;
+        if (q.sumber && q.sumber.trim()) {
+          html += `<div class="sumber-text">${linkifyText(q.sumber)}</div>`;
+        }
+        html += `</div>`;
+      }
+
+      if (q.petunjuk && q.petunjuk.trim()) {
+        html += `<div class="petunjuk-soal">${escapeHtml(q.petunjuk)}</div>`;
+      }
+
+      html += `<div class="pokok-soal">${q.id}. ${linkifyText(q.pertanyaan)}</div>`;
+
+      if (q.type === "PG") {
+        const letters = ["A", "B", "C", "D"];
+        q.opsi.slice(0, 4).forEach((optText, idx) => {
+          const selected = ans.pg === idx;
+          html += `
+            <div class="pg-option ${selected ? "selected" : ""}" data-pg-idx="${idx}">
+              <span class="pg-circle">${letters[idx]}</span>
+              <span>${linkifyText(optText)}</span>
+            </div>
+          `;
+        });
+      } else if (q.type === "MCMA") {
+        q.opsi.slice(0, 3).forEach((optText, idx) => {
+          const selected = ans.mcma.includes(idx);
+          html += `
+            <div class="mcma-option ${selected ? "selected" : ""}" data-mcma-idx="${idx}">
+              <span class="mcma-box">${selected ? "✓" : ""}</span>
+              <span>${linkifyText(optText)}</span>
+            </div>
+          `;
+        });
+      } else if (q.type === "KATEGORI") {
+        html += `
+          <table class="kategori-table">
+            <thead>
+              <tr>
+                <th>Pernyataan</th>
+                <th style="width: 110px;">Benar</th>
+                <th style="width: 110px;">Salah</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+        q.pernyataan.slice(0, 3).forEach((stmt, rowIdx) => {
+          const chosen = ans.kategori[rowIdx];
+          html += `
+            <tr>
+              <td>${linkifyText(stmt)}</td>
+              <td class="kat-cell-choice" data-row="${rowIdx}" data-val="B">
+                <span class="kat-mark">${chosen === "B" ? "✓" : ""}</span>
+              </td>
+              <td class="kat-cell-choice" data-row="${rowIdx}" data-val="S">
+                <span class="kat-mark">${chosen === "S" ? "✓" : ""}</span>
+              </td>
+            </tr>
+          `;
+        });
+        html += `</tbody></table>`;
+      }
+
+      container.innerHTML = html;
+
+      // Event listener pilihan PG (langsung tersimpan)
+      container.querySelectorAll(".pg-option").forEach((el) => {
+        el.addEventListener("click", () => {
+          const idx = Number(el.getAttribute("data-pg-idx"));
+          answers[q.id].pg = idx;
+          renderQuestion();
+          renderNavGrid();
+        });
+      });
+
+      // Event listener pilihan MCMA (langsung tersimpan)
+      container.querySelectorAll(".mcma-option").forEach((el) => {
+        el.addEventListener("click", () => {
+          const idx = Number(el.getAttribute("data-mcma-idx"));
+          const arr = answers[q.id].mcma;
+          const pos = arr.indexOf(idx);
+          if (pos >= 0) {
+            arr.splice(pos, 1);
+          } else {
+            arr.push(idx);
+            arr.sort((a, b) => a - b);
+          }
+          renderQuestion();
+          renderNavGrid();
+        });
+      });
+
+      // Event listener tabel Kategori (langsung tersimpan)
+      container.querySelectorAll(".kat-cell-choice").forEach((cell) => {
+        cell.addEventListener("click", () => {
+          const rowIdx = Number(cell.getAttribute("data-row"));
+          const val = cell.getAttribute("data-val");
+          answers[q.id].kategori[rowIdx] = val;
+          renderQuestion();
+          renderNavGrid();
+        });
+      });
+
+      // Tombol Prev, Next, dan Selesai di soal terakhir
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      const btnSelesai = document.getElementById("btnSelesai");
+
+      btnPrev.disabled = currentIndex === 0;
+
+      if (currentIndex === TOTAL_SOAL - 1) {
+        btnNext.classList.add("hidden");
+        btnSelesai.classList.remove("hidden");
+      } else {
+        btnNext.classList.remove("hidden");
+        btnSelesai.classList.add("hidden");
+      }
+    }
+
+    // Tombol Lewati, Ragu-ragu, Sebelumnya, Berikutnya, Selesai
+    document.getElementById("btnLewati").addEventListener("click", () => {
+      if (currentIndex < TOTAL_SOAL - 1) {
+        currentIndex += 1;
+        visitedSet.add(currentIndex);
+        renderQuestion();
+        renderNavGrid();
+      }
+    });
+
+    document.getElementById("btnRagu").addEventListener("click", () => {
+      const qId = questions[currentIndex].id;
+      if (raguSet.has(qId)) {
+        raguSet.delete(qId);
+      } else {
+        raguSet.add(qId);
+      }
+      renderNavGrid();
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        visitedSet.add(currentIndex);
+        renderQuestion();
+        renderNavGrid();
+      }
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      if (currentIndex < TOTAL_SOAL - 1) {
+        currentIndex += 1;
+        visitedSet.add(currentIndex);
+        renderQuestion();
+        renderNavGrid();
+      }
+    });
+
+    document.getElementById("btnSelesai").addEventListener("click", () => {
+      const yakin = confirm("Apakah Anda yakin ingin menyelesaikan dan mengirimkan jawaban SAS I?");
+      if (yakin) {
+        submitExam();
+      }
+    });
+
+    // ==================== PERHITUNGAN NILAI & REKAP ====================
+    function calculateScore() {
+      let benarCount = 0;
+
+      questions.forEach((q) => {
+        const ans = answers[q.id];
+        if (!ans) return;
+
+        if (q.type === "PG") {
+          if (ans.pg === q.kunciPg) {
+            benarCount += 1;
+          }
+        } else if (q.type === "MCMA") {
+          const userSorted = [...ans.mcma].sort((a, b) => a - b);
+          const keySorted = [...q.kunciMcma].sort((a, b) => a - b);
+          if (
+            userSorted.length === keySorted.length &&
+            userSorted.every((v, i) => v === keySorted[i])
+          ) {
+            benarCount += 1;
+          }
+        } else if (q.type === "KATEGORI") {
+          // Aturan: 3 pernyataan harus benar semua; jika ada yang salah, tidak dapat nilai (0)
+          const allThreeRight = [0, 1, 2].every(
+            (idx) => ans.kategori[idx] === q.kunciKategori[idx]
+          );
+          if (allThreeRight) {
+            benarCount += 1;
+          }
+        }
+      });
+
+      const nilai = (benarCount * 100) / TOTAL_SOAL;
+      return {
+        benarCount,
+        nilaiFormatted: nilai.toFixed(2)
+      };
+    }
+
+    function submitExam() {
+      if (timerInterval) clearInterval(timerInterval);
+      const { benarCount, nilaiFormatted } = calculateScore();
+
+      const record = {
+        nama: studentData.nama,
+        nisn: studentData.nisn,
+        mapel: studentData.mapel,
+        benar: benarCount,
+        nilai: nilaiFormatted,
+        waktu: new Date().toLocaleString("id-ID")
+      };
+
+      rekapNilai.push(record);
+      saveRekapNilai(rekapNilai);
+
+      document.getElementById("pageExam").classList.add("hidden");
+      document.getElementById("pageResult").classList.remove("hidden");
+
+      document.getElementById("finalScoreText").textContent = nilaiFormatted;
+      document.getElementById("finalSummaryText").textContent =
+        `Jawaban Benar: ${benarCount} dari ${TOTAL_SOAL} soal (${studentData.nama} — ${studentData.mapel})`;
+
+      renderRekapTable();
+    }
+
+    function renderRekapTable() {
+      const tbody = document.getElementById("rekapTableBody");
+      tbody.innerHTML = "";
+
+      rekapNilai.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(row.nama)}</td>
+          <td>${escapeHtml(row.nisn)}</td>
+          <td>${escapeHtml(row.mapel)}</td>
+          <td>${row.benar}</td>
+          <td><strong>${row.nilai}</strong></td>
+          <td>${escapeHtml(row.waktu)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Unduh daftar nilai ke file CSV (dapat dibuka langsung di Microsoft Excel)
+    document.getElementById("btnDownloadCsv").addEventListener("click", () => {
+      if (rekapNilai.length === 0) {
+        alert("Belum ada data nilai yang terkumpul.");
+        return;
+      }
+
+      const headers = ["No", "Nama", "NISN", "Mata Pelajaran", "Jumlah Benar", "Nilai", "Waktu Kirim"];
+      const lines = [headers.join(",")];
+
+      rekapNilai.forEach((r, idx) => {
+        const vals = [
+          idx + 1,
+          `"${String(r.nama).replace(/"/g, '""')}"`,
+          `"${String(r.nisn).replace(/"/g, '""')}"`,
+          `"${String(r.mapel).replace(/"/g, '""')}"`,
+          r.benar,
+          r.nilai,
+          `"${String(r.waktu).replace(/"/g, '""')}"`
+        ];
+        lines.push(vals.join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Daftar_Nilai_SAS_I_SDN_Saringembat_2_2026.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnKembaliAwal").addEventListener("click", () => {
+      document.getElementById("pageResult").classList.add("hidden");
+      document.getElementById("pageLogin").classList.remove("hidden");
+      identityForm.reset();
+      loginError.textContent = "";
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
